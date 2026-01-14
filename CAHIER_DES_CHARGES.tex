@@ -1,0 +1,727 @@
+\documentclass[12pt,a4paper]{article}
+
+% Packages
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage[T1]{fontenc}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{listings}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{tcolorbox}
+\usepackage{array}
+\usepackage{longtable}
+
+% Configuration de la page
+\geometry{margin=2.5cm}
+
+% Configuration des couleurs
+\definecolor{primarycolor}{RGB}{124,92,255}
+\definecolor{codebackground}{RGB}{245,245,245}
+\definecolor{darkblue}{RGB}{11,16,32}
+
+% Configuration des liens
+\hypersetup{
+    colorlinks=true,
+    linkcolor=primarycolor,
+    filecolor=primarycolor,
+    urlcolor=primarycolor,
+    pdftitle={Cahier des Charges - QuizXO},
+    pdfauthor={QuizXO Team}
+}
+
+% Configuration du code
+\lstset{
+    backgroundcolor=\color{codebackground},
+    basicstyle=\ttfamily\small,
+    breaklines=true,
+    frame=single,
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    keywordstyle=\color{primarycolor}\bfseries,
+    commentstyle=\color{gray}\itshape,
+    stringstyle=\color{red}
+}
+
+% En-tête et pied de page
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\textbf{QuizXO}}
+\fancyhead[R]{Cahier des Charges}
+\fancyfoot[C]{\thepage}
+
+% Titre des sections
+\titleformat{\section}
+  {\normalfont\Large\bfseries\color{primarycolor}}{\thesection}{1em}{}
+\titleformat{\subsection}
+  {\normalfont\large\bfseries\color{primarycolor}}{\thesubsection}{1em}{}
+
+% Document
+\begin{document}
+
+% Page de titre
+\begin{titlepage}
+    \centering
+    \vspace*{2cm}
+    
+    {\Huge\bfseries Cahier des Charges\par}
+    \vspace{1cm}
+    {\LARGE QuizXO\par}
+    \vspace{0.5cm}
+    {\large Application Mobile de Mini Quiz Game\par}
+    
+    \vspace{2cm}
+    
+    \begin{tcolorbox}[colback=codebackground,colframe=primarycolor,width=0.8\textwidth]
+        \centering
+        \textbf{Version 1.0.0}\\
+        \vspace{0.3cm}
+        React Native • Expo • TypeScript\\
+        \vspace{0.3cm}
+        Décembre 2024
+    \end{tcolorbox}
+    
+    \vfill
+    
+    {\large Projet de Développement Mobile\par}
+    
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+\section{Informations Générales}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{|l|l|}
+\hline
+\textbf{Nom du projet} & QuizXO \\
+\hline
+\textbf{Type d'application} & Application mobile de quiz éducatif \\
+\hline
+\textbf{Plateforme} & React Native (iOS \& Android) \\
+\hline
+\textbf{Version} & 1.0.0 \\
+\hline
+\textbf{Framework} & Expo \textasciitilde 54.0.29 \\
+\hline
+\end{tabular}
+\end{table}
+
+\section{Objectif du Projet}
+
+QuizXO est une application mobile de mini quiz game permettant aux utilisateurs de tester leurs connaissances dans différentes catégories éducatives et ludiques. L'application offre une expérience interactive avec un système de notation et un historique des performances.
+
+\section{Gestion des Utilisateurs}
+
+\subsection{Authentification}
+
+\subsubsection{Inscription (SignUp)}
+
+\textbf{Écrans :} \texttt{LoginScreen.tsx} / \texttt{SignUpScreen.tsx}
+
+\textbf{Fonctionnalités :}
+\begin{itemize}
+    \item Création de compte avec nom d'utilisateur et mot de passe
+    \item Validation : nom minimum 2 caractères, mot de passe minimum 4 caractères
+    \item Vérification d'unicité du nom d'utilisateur (insensible à la casse)
+    \item Hachage sécurisé du mot de passe (SHA-256 avec salt aléatoire)
+    \item Stockage local avec AsyncStorage
+\end{itemize}
+
+\subsubsection{Connexion (Login)}
+
+\textbf{Écran :} \texttt{LoginScreen.tsx}
+
+\textbf{Fonctionnalités :}
+\begin{itemize}
+    \item Authentification par nom d'utilisateur et mot de passe
+    \item Vérification des identifiants avec hash
+    \item Gestion des erreurs (identifiants incorrects, champs invalides)
+    \item Session persistante (l'utilisateur reste connecté)
+    \item Interface avec animations d'entrée fluides
+\end{itemize}
+
+\subsubsection{Déconnexion}
+
+\textbf{Localisation :} \texttt{HomeScreen.tsx} (bouton en haut à droite)
+
+\textbf{Fonctionnalité :} Déconnexion et retour à l'écran de login
+
+\section{Page d'Accueil (Home)}
+
+\subsection{Interface Utilisateur}
+
+\textbf{Écran :} \texttt{HomeScreen.tsx}
+
+\textbf{Éléments affichés :}
+\begin{itemize}
+    \item Message de bienvenue personnalisé : "Bonjour [Nom d'utilisateur]"
+    \item Grille de catégories (2 colonnes)
+    \item Bouton historique (icône horloge)
+    \item Bouton déconnexion (icône logout)
+\end{itemize}
+
+\subsection{Catégories Disponibles}
+
+L'application propose \textbf{8 catégories} de quiz :
+
+\begin{longtable}{|l|l|l|c|}
+\hline
+\textbf{Catégorie} & \textbf{ID} & \textbf{Icône} & \textbf{Questions} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Catégorie} & \textbf{ID} & \textbf{Icône} & \textbf{Questions} \\
+\hline
+\endhead
+Sport & \texttt{sport} & trophy & 5 \\
+\hline
+Éducation & \texttt{education} & school & 5 \\
+\hline
+Histoire & \texttt{history} & book & 5 \\
+\hline
+Géographie & \texttt{geo} & globe & 5 \\
+\hline
+Science & \texttt{science} & flask & 5 \\
+\hline
+Cinéma & \texttt{cinema} & film & 5 \\
+\hline
+Programmation & \texttt{programming} & code & 5 \\
+\hline
+Art & \texttt{art} & color & 5 \\
+\hline
+\end{longtable}
+
+\subsection{Animations}
+
+\begin{itemize}
+    \item Apparition progressive des tuiles de catégories (effet stagger)
+    \item Animations de pression sur les boutons
+    \item Transitions fluides entre les écrans
+\end{itemize}
+
+\section{Système de Quiz}
+
+\subsection{Écran de Quiz}
+
+\textbf{Fichier :} \texttt{QuizScreen.tsx}
+
+\subsubsection{Structure}
+
+\textbf{Affichage en haut :}
+\begin{itemize}
+    \item Nom de la catégorie
+    \item Score en temps réel (ex: "2/5")
+    \item Barre de progression visuelle
+    \item Indicateur de question (ex: "Question 3/5")
+\end{itemize}
+
+\subsubsection{Fonctionnement des Questions}
+
+\textbf{Format :} Chaque question contient :
+\begin{itemize}
+    \item Un texte de question
+    \item 4 choix de réponse (A, B, C, D)
+    \item 1 seule réponse correcte parmi les 4
+\end{itemize}
+
+\subsubsection{Interaction}
+
+\begin{enumerate}
+    \item L'utilisateur sélectionne une réponse
+    \item Feedback visuel immédiat :
+    \begin{itemize}
+        \item \textcolor{green}{\textbf{Vert}} pour la bonne réponse
+        \item \textcolor{red}{\textbf{Rouge}} pour la mauvaise réponse sélectionnée
+        \item La bonne réponse s'affiche toujours en vert
+    \end{itemize}
+    \item Transition automatique vers la question suivante (délai \textasciitilde 450ms)
+    \item Pas de possibilité de revenir en arrière
+    \item Après la 5ème question, redirection vers l'écran de résultat
+\end{enumerate}
+
+\subsubsection{Calcul du Score}
+
+\begin{itemize}
+    \item 1 point par bonne réponse
+    \item Score maximum : 5/5
+    \item Score minimum : 0/5
+\end{itemize}
+
+\section{Écran de Résultat}
+
+\textbf{Fichier :} \texttt{ResultScreen.tsx}
+
+\subsection{Affichage}
+
+\begin{itemize}
+    \item \textbf{Nom de la catégorie}
+    \item \textbf{Score final} : Format "X/5" (grande taille, animé)
+    \item \textbf{Message de félicitation} basé sur le score :
+    \begin{itemize}
+        \item 5/5 : "Parfait !"
+        \item 4/5 : "Excellent !"
+        \item 3/5 : "Bien joué !"
+        \item 2/5 : "Pas mal."
+        \item 0-1/5 : "On recommence ?"
+    \end{itemize}
+\end{itemize}
+
+\subsection{Actions Disponibles}
+
+\begin{enumerate}
+    \item \textbf{"Retour à l'accueil"} : Retour à la page principale avec les catégories
+    \item \textbf{"Voir l'historique"} : Navigation vers l'écran d'historique
+\end{enumerate}
+
+\subsection{Sauvegarde Automatique}
+
+Le résultat est automatiquement enregistré dans l'historique avec les données suivantes :
+\begin{itemize}
+    \item Nom d'utilisateur
+    \item Catégorie du quiz
+    \item Score obtenu
+    \item Date et heure de fin
+\end{itemize}
+
+\section{Historique des Quiz}
+
+\textbf{Fichier :} \texttt{HistoryScreen.tsx}
+
+\subsection{Fonctionnalités}
+
+\begin{itemize}
+    \item \textbf{Affichage :} Liste chronologique des quiz complétés (du plus récent au plus ancien)
+    \item \textbf{Limite :} Maximum 100 entrées conservées
+    \item \textbf{Accès :} 
+    \begin{itemize}
+        \item Depuis l'écran d'accueil (bouton icône horloge)
+        \item Depuis l'écran de résultat
+    \end{itemize}
+\end{itemize}
+
+\subsection{Informations par Entrée}
+
+\begin{itemize}
+    \item Titre de la catégorie
+    \item Score obtenu (format "X/5")
+    \item Date et heure de complétion
+\end{itemize}
+
+\subsection{État Vide}
+
+\begin{itemize}
+    \item Message : "Aucun historique"
+    \item Indication : "Joue un quiz pour enregistrer ton score."
+    \item Icône horloge stylisée
+\end{itemize}
+
+\section{Architecture Technique}
+
+\subsection{Structure des Dossiers}
+
+\begin{lstlisting}[language=bash]
+quizxo/
+├── src/
+│   ├── components/          # Composants reutilisables
+│   │   ├── AnimatedPressable.tsx
+│   │   └── GradientBackground.tsx
+│   ├── context/             # Contextes React
+│   │   └── AuthContext.tsx
+│   ├── data/                # Donnees statiques
+│   │   ├── categories.ts
+│   │   └── questions.ts
+│   ├── navigation/          # Configuration navigation
+│   │   └── AppNavigator.tsx
+│   ├── screens/             # Ecrans de l'application
+│   │   ├── LoginScreen.tsx
+│   │   ├── SignUpScreen.tsx
+│   │   ├── HomeScreen.tsx
+│   │   ├── QuizScreen.tsx
+│   │   ├── ResultScreen.tsx
+│   │   └── HistoryScreen.tsx
+│   ├── storage/             # Gestion du stockage local
+│   │   ├── accountsStorage.ts
+│   │   ├── historyStorage.ts
+│   │   ├── sessionStorage.ts
+│   │   └── userStorage.ts
+│   ├── theme/               # Theme et couleurs
+│   │   └── colors.ts
+│   ├── types/               # Types TypeScript
+│   │   ├── navigation.ts
+│   │   └── quiz.ts
+│   └── utils/               # Utilitaires
+│       └── format.ts
+├── App.tsx                  # Point d'entree
+├── package.json
+└── tsconfig.json
+\end{lstlisting}
+
+\subsection{Technologies Utilisées}
+
+\subsubsection{Core}
+
+\begin{itemize}
+    \item \textbf{React Native} : 0.81.5
+    \item \textbf{React} : 19.1.0
+    \item \textbf{TypeScript} : \textasciitilde 5.9.2
+    \item \textbf{Expo} : \textasciitilde 54.0.29
+\end{itemize}
+
+\subsubsection{Navigation}
+
+\begin{itemize}
+    \item \textbf{@react-navigation/native} : \^{}7.1.25
+    \item \textbf{@react-navigation/native-stack} : \^{}7.8.6
+\end{itemize}
+
+\subsubsection{Stockage}
+
+\begin{itemize}
+    \item \textbf{@react-native-async-storage/async-storage} : 2.2.0
+\end{itemize}
+
+\subsubsection{UI/UX}
+
+\begin{itemize}
+    \item \textbf{react-native-reanimated} : \textasciitilde 4.1.1 (animations)
+    \item \textbf{react-native-gesture-handler} : \textasciitilde 2.28.0
+    \item \textbf{expo-linear-gradient} : \textasciitilde 15.0.8
+    \item \textbf{@expo/vector-icons} : \^{}15.0.3
+\end{itemize}
+
+\subsubsection{Sécurité}
+
+\begin{itemize}
+    \item \textbf{expo-crypto} : \textasciitilde 15.0.8 (hachage des mots de passe)
+\end{itemize}
+
+\section{Design et Interface}
+
+\subsection{Palette de Couleurs}
+
+\begin{lstlisting}[language=JavaScript]
+{
+  bgTop: '#0B1020',           // Fond degrade haut
+  bgBottom: '#141A34',        // Fond degrade bas
+  card: 'rgba(255,255,255,0.08)',      // Cartes
+  cardBorder: 'rgba(255,255,255,0.12)', // Bordures
+  text: '#F2F5FF',            // Texte principal
+  textMuted: 'rgba(242,245,255,0.75)', // Texte secondaire
+  primary: '#7C5CFF',         // Couleur primaire (violet)
+  primary2: '#22D3EE',        // Couleur secondaire (cyan)
+  success: '#22C55E',         // Vert (bonne reponse)
+  danger: '#FB7185',          // Rouge (mauvaise reponse)
+  shadow: 'rgba(0,0,0,0.35)'  // Ombres
+}
+\end{lstlisting}
+
+\subsection{Principes de Design}
+
+\begin{itemize}
+    \item \textbf{Thème sombre} avec dégradé de fond
+    \item \textbf{Glassmorphism} : cartes semi-transparentes avec bordures
+    \item \textbf{Animations fluides} : transitions, apparitions progressives
+    \item \textbf{Feedback visuel} : états de pression, changements de couleur
+    \item \textbf{Typographie} : poids variés (700-900) pour hiérarchie visuelle
+    \item \textbf{Bordures arrondies} : 14-22px pour un look moderne
+\end{itemize}
+
+\section{Gestion des Données}
+
+\subsection{Stockage Local (AsyncStorage)}
+
+\subsubsection{Comptes Utilisateurs (\texttt{quizxo\_accounts\_v1})}
+
+\begin{lstlisting}[language=JavaScript]
+{
+  userName: string,        // Nom d'utilisateur (original)
+  salt: string,           // Salt aleatoire (16 bytes en hex)
+  passwordHash: string,   // Hash SHA-256 du mot de passe
+  createdAt: number       // Timestamp de creation
+}
+\end{lstlisting}
+
+\subsubsection{Session Courante (\texttt{quizxo\_current\_user\_v1})}
+
+Stocke le nom d'utilisateur de la session active pour permettre la persistance de la connexion.
+
+\subsubsection{Historique des Quiz (\texttt{quizxo\_history\_v1})}
+
+\begin{lstlisting}[language=JavaScript]
+{
+  id: string,             // Identifiant unique
+  userName: string,       // Nom de l'utilisateur
+  categoryId: string,     // ID de la categorie
+  categoryTitle: string,  // Titre de la categorie
+  score: number,          // Score obtenu
+  total: number,          // Total de questions (5)
+  finishedAt: number      // Timestamp de fin
+}
+\end{lstlisting}
+
+\subsection{Sécurité}
+
+\begin{itemize}
+    \item \textbf{Hachage des mots de passe} : SHA-256 avec salt unique par utilisateur
+    \item \textbf{Normalisation} : noms d'utilisateur insensibles à la casse pour la recherche
+    \item \textbf{Validation} : contrôles côté client avant stockage
+\end{itemize}
+
+\section{Flux de Navigation}
+
+\begin{center}
+\begin{tikzpicture}[node distance=2cm]
+% Si vous avez tikz installé, décommentez et ajustez
+% Sinon, le diagramme textuel ci-dessous suffit
+\end{tikzpicture}
+\end{center}
+
+\begin{verbatim}
+[Démarrage]
+    ↓
+[Vérification Session]
+    ↓
+    ├─→ Session active → [Home]
+    └─→ Pas de session → [Login]
+                            ↓
+                      [SignUp] ←→ [Login]
+                            ↓
+                         [Home]
+                            ↓
+                    ┌───────┼───────┐
+                    ↓       ↓       ↓
+              [History] [Quiz] [Logout → Login]
+                            ↓
+                        [Result]
+                            ↓
+                    ┌───────┼───────┐
+                    ↓               ↓
+                 [Home]        [History]
+\end{verbatim}
+
+\section{Types de Données}
+
+\subsection{Category}
+
+\begin{lstlisting}[language=JavaScript]
+{
+  id: string,
+  title: string,
+  icon: 'trophy' | 'school' | 'book' | 'globe' | 
+        'flask' | 'film' | 'code' | 'color'
+}
+\end{lstlisting}
+
+\subsection{Question}
+
+\begin{lstlisting}[language=JavaScript]
+{
+  id: string,
+  categoryId: string,
+  text: string,
+  choices: [string, string, string, string],  // 4 choix
+  correctIndex: 0 | 1 | 2 | 3  // Index de la bonne reponse
+}
+\end{lstlisting}
+
+\subsection{QuizResult}
+
+\begin{lstlisting}[language=JavaScript]
+{
+  id: string,
+  userName: string,
+  categoryId: string,
+  categoryTitle: string,
+  score: number,
+  total: number,
+  finishedAt: number
+}
+\end{lstlisting}
+
+\section{Expérience Utilisateur}
+
+\subsection{Animations}
+
+\begin{itemize}
+    \item \textbf{Entrée des écrans} : fade + translateY
+    \item \textbf{Tuiles de catégories} : apparition progressive (stagger)
+    \item \textbf{Boutons} : effet de pression avec scale
+    \item \textbf{Barre de progression} : animation fluide
+    \item \textbf{Résultats} : effet de pop avec spring
+\end{itemize}
+
+\subsection{Feedback Utilisateur}
+
+\begin{itemize}
+    \item \textbf{Messages d'erreur} : affichage en rouge sous les champs
+    \item \textbf{États de chargement} : ActivityIndicator pendant les opérations async
+    \item \textbf{États désactivés} : opacité réduite pour les boutons inactifs
+    \item \textbf{Validation en temps réel} : activation/désactivation des boutons selon la validité
+\end{itemize}
+
+\subsection{Accessibilité}
+
+\begin{itemize}
+    \item Contraste élevé (texte blanc sur fond sombre)
+    \item Tailles de police lisibles (12-56px)
+    \item Zones de toucher suffisantes (44-54px de hauteur)
+    \item Feedback visuel clair pour toutes les interactions
+\end{itemize}
+
+\section{Fonctionnalités Techniques}
+
+\subsection{Contexte d'Authentification}
+
+\textbf{Provider global :} \texttt{AuthContext}
+
+\textbf{États gérés :}
+\begin{itemize}
+    \item \texttt{userName} : nom de l'utilisateur connecté
+    \item \texttt{loading} : état de chargement initial
+\end{itemize}
+
+\textbf{Méthodes :}
+\begin{itemize}
+    \item \texttt{signIn(userName, password)} : connexion
+    \item \texttt{signUp(userName, password)} : inscription
+    \item \texttt{signOut()} : déconnexion
+\end{itemize}
+
+\subsection{Navigation}
+
+\begin{itemize}
+    \item \textbf{Type} : Native Stack Navigator
+    \item \textbf{Thème personnalisé} : fond transparent, texte blanc
+    \item \textbf{Animations} : fade entre les écrans
+    \item \textbf{Protection des routes} : affichage conditionnel selon l'authentification
+\end{itemize}
+
+\subsection{Gestion d'État}
+
+\begin{itemize}
+    \item \textbf{React Hooks} : useState, useEffect, useMemo, useCallback, useRef
+    \item \textbf{Shared Values} : react-native-reanimated pour les animations
+    \item \textbf{Context API} : gestion globale de l'authentification
+\end{itemize}
+
+\section{Base de Questions}
+
+\subsection{Répartition}
+
+\begin{itemize}
+    \item \textbf{Total} : 40 questions (8 catégories × 5 questions)
+    \item \textbf{Format uniforme} : toutes les questions ont 4 choix
+    \item \textbf{Difficulté} : adaptée à un public général
+\end{itemize}
+
+\subsection{Exemples de Questions}
+
+\subsubsection{Sport}
+\begin{itemize}
+    \item "Combien de joueurs y a-t-il dans une équipe de football ?"
+    \item "Quel sport utilise une raquette et un volant ?"
+\end{itemize}
+
+\subsubsection{Éducation}
+\begin{itemize}
+    \item "Quelle est la formule chimique de l'eau ?"
+    \item "Combien de continents y a-t-il sur Terre ?"
+\end{itemize}
+
+\subsubsection{Histoire}
+\begin{itemize}
+    \item "Qui était le premier président des États-Unis ?"
+    \item "En quelle année a commencé la Seconde Guerre mondiale ?"
+\end{itemize}
+
+\subsubsection{Géographie}
+\begin{itemize}
+    \item "Quelle est la capitale du Japon ?"
+    \item "Quel pays a la plus grande superficie ?"
+\end{itemize}
+
+\section{Démarrage et Exécution}
+
+\subsection{Scripts Disponibles}
+
+\begin{lstlisting}[language=bash]
+npm start        # Demarrer Expo
+npm run android  # Lancer sur Android
+npm run ios      # Lancer sur iOS
+npm run web      # Lancer sur navigateur web
+\end{lstlisting}
+
+\subsection{Prérequis}
+
+\begin{itemize}
+    \item Node.js
+    \item Expo CLI
+    \item Émulateur Android/iOS ou appareil physique
+\end{itemize}
+
+\section{Évolutions Possibles}
+
+\subsection{Fonctionnalités Futures}
+
+\begin{itemize}
+    \item Ajout de nouvelles catégories
+    \item Mode multijoueur
+    \item Classements globaux
+    \item Partage de scores sur réseaux sociaux
+    \item Personnalisation du profil utilisateur
+    \item Statistiques détaillées par catégorie
+    \item Mode chronomètre
+    \item Niveaux de difficulté
+    \item Badges et récompenses
+    \item Questions aléatoires depuis une API
+\end{itemize}
+
+\subsection{Améliorations Techniques}
+
+\begin{itemize}
+    \item Backend avec base de données
+    \item Synchronisation cloud
+    \item Mode hors ligne amélioré
+    \item Tests unitaires et d'intégration
+    \item CI/CD
+    \item Analytics
+    \item Notifications push
+\end{itemize}
+
+\section{Résumé des Fonctionnalités Clés}
+
+\begin{tcolorbox}[colback=codebackground,colframe=primarycolor]
+\begin{itemize}[leftmargin=*]
+    \item[\checkmark] \textbf{Authentification complète} (inscription, connexion, déconnexion)
+    \item[\checkmark] \textbf{8 catégories de quiz} avec 5 questions chacune
+    \item[\checkmark] \textbf{4 choix de réponse} par question, 1 seule correcte
+    \item[\checkmark] \textbf{Notation sur 5} avec feedback immédiat
+    \item[\checkmark] \textbf{Historique persistant} des quiz complétés
+    \item[\checkmark] \textbf{Interface moderne} avec animations fluides
+    \item[\checkmark] \textbf{Stockage local sécurisé} avec hachage des mots de passe
+    \item[\checkmark] \textbf{Navigation intuitive} entre les écrans
+    \item[\checkmark] \textbf{Messages personnalisés} selon le score
+    \item[\checkmark] \textbf{Design responsive} adapté mobile
+\end{itemize}
+\end{tcolorbox}
+
+\vspace{1cm}
+
+\begin{center}
+\rule{0.8\textwidth}{0.4pt}
+
+\textbf{Date de création :} Décembre 2024
+
+\textbf{Version du document :} 1.0
+
+\textbf{Statut du projet :} Développé et fonctionnel
+\end{center}
+
+\end{document}

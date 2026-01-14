@@ -1,0 +1,62 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(auto()) @map("_id") @db.ObjectId
+  userName     String   @unique
+  passwordHash String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  
+  quizResults  QuizResult[]
+
+  @@map("users")
+}
+
+model Category {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  categoryId  String   @unique
+  title       String
+  icon        String
+  createdAt   DateTime @default(now())
+  
+  questions   Question[]
+  quizResults QuizResult[]
+
+  @@map("categories")
+}
+
+model Question {
+  id           String   @id @default(auto()) @map("_id") @db.ObjectId
+  questionId   String   @unique
+  categoryId   String   @db.ObjectId
+  text         String
+  choices      String[]
+  correctIndex Int
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  
+  category     Category @relation(fields: [categoryId], references: [id])
+
+  @@map("questions")
+}
+
+model QuizResult {
+  id            String   @id @default(auto()) @map("_id") @db.ObjectId
+  userId        String   @db.ObjectId
+  categoryId    String   @db.ObjectId
+  score         Int
+  total         Int
+  finishedAt    DateTime @default(now())
+  
+  user          User     @relation(fields: [userId], references: [id])
+  category      Category @relation(fields: [categoryId], references: [id])
+
+  @@map("quiz_results")
+}

@@ -6,6 +6,7 @@
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
+    "scheme": "quizxo",
     "newArchEnabled": true,
     "splash": {
       "image": "./assets/splash-icon.png",
@@ -13,9 +14,11 @@
       "backgroundColor": "#ffffff"
     },
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.quizxo.app"
     },
     "android": {
+      "package": "com.quizxo.app",
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#ffffff"
@@ -25,6 +28,28 @@
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "extra": {
+      "firebase": {
+        "apiKey": "AIzaSyBpffSIrqa6fERh96AfzKO5CKHhce1xqM0",
+        "authDomain": "quizxo-744b0.firebaseapp.com",
+        "projectId": "quizxo-744b0",
+        "storageBucket": "quizxo-744b0.firebasestorage.app",
+        "messagingSenderId": "1009527928356",
+        "appId": "1:1009527928356:web:b014f417cdf2f0ccd70ab1",
+        "measurementId": "G-NDZJYRRCB2"
+      },
+      "googleOAuth": {
+        "webClientId": "1009527928356-ia3c6pfdv5s4mg4h4scf90dctbgma019.apps.googleusercontent.com",
+        "clientIdExpo": "1009527928356-ia3c6pfdv5s4mg4h4scf90dctbgma019.apps.googleusercontent.com",
+        "clientIdAndroid": "YOUR_ANDROID_CLIENT_ID.apps.googleusercontent.com",
+        "clientIdIos": "YOUR_IOS_CLIENT_ID.apps.googleusercontent.com"
+      },
+      "apiUrl": "http://localhost:5000"
+    },
+    "plugins": [
+      "expo-web-browser",
+      "expo-font"
+    ]
   }
 }
